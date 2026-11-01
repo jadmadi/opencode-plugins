@@ -254,9 +254,9 @@
       "installed": true,
       "artifact": "opencode-sila/",
       "installedPath": "~/.config/opencode/plugins/opencode-sila",
-      "version": "2026.10.1",
-      "latestTag": "v2026.10.1",
-      "updated": "2026-10-24",
+      "version": "2026.11.0",
+      "latestTag": "v2026.11.0",
+      "updated": "2026-11-01",
       "license": "AGPL-3.0-only",
       "commands": [
         {
@@ -291,8 +291,8 @@
       "previousVersion": "0.7.0",
       "versionScheme": "calver",
       "changelog": "https://github.com/jadmadi/opencode-sila/blob/main/CHANGELOG.md",
-      "builtUnder": "2.1.4",
-      "builtUnderTag": "builtUnder-2.1.4"
+      "builtUnder": "2.2.5",
+      "builtUnderTag": "builtUnder-2.2.5"
     },
     {
       "name": "sila-prime",
