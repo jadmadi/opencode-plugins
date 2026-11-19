@@ -37,6 +37,10 @@ https://opencode.ai/go?ref=N9H3ZEP22A
   command for sila subcommands.
 - [task-tool](https://github.com/jadmadi/opencode-task-tool): a tree `task`
   tool (T1, T1.1) so multi-step work survives long turns and compaction.
+- [herdr-native-bridge](https://github.com/jadmadi/opencode-herdr-native-bridge):
+  bridges `opencode-native` TUI panes to Herdr TUI 0.9.5 over
+  `HERDR_SOCKET_PATH`, recovering stripped `HERDR_*` env vars from the parent
+  process and releasing on exit.
 
 ## Autonomy and workflow
 
@@ -105,6 +109,9 @@ https://opencode.ai/go?ref=N9H3ZEP22A
   `SILA_PRIME=off` disables the first-prompt briefing, and `SILA_PRIME_BUDGET`
   caps it. The session is marked after one attempt, so `/sila` refreshes on
   demand.
+- `herdr-native-bridge` requires Linux `/proc/<ppid>/environ` and `tail --pid`
+  for `herdr` TUI 0.9.5 (`herdr-app` reads OSC 7501 directly). Classic `opencode`
+  is left to `herdr-opencode`. Set `HERDR_AGENT` to override the sidebar label.
 - sila's MCP server is configured in `~/.config/opencode/opencode.json` under
   `mcp.servers.sila`, with a permission block that allows seven tools
   (`prime_context`, `search_knowledge`, `search_messages`, `omni_search`,
