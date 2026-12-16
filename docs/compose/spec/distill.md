@@ -21,11 +21,11 @@ the strong candidates.
 
 A command proposes reusable artifacts from session history.
 
-- The plugin session domain has no `list`; it exposes create, get, context,
-  prompt, and others. So `/distill` analyzes the current session by default and
-  any session ids the user names. Each is read with `ctx.session.context`.
-- A model, through `ctx.generate.text`, finds repeated multi-step patterns and
-  returns candidate artifacts: a skill, a command, or a subagent, each with a
+- The session domain exposes create, get, context, prompt, and list. Distill
+  analyzes the current session by default and any session ids the user names,
+  reading each with `ctx.session.context`.
+- A model, through `ctx.experimental.generate.text`, finds repeated multi-step
+  patterns and returns candidate artifacts: a skill, a command, or a subagent, each with a
   name, a purpose, and the steps it would encode. The model defaults to the
   session model; `DISTILL_MODEL` overrides it, since transient generation fails
   on OpenCode Go.
@@ -46,9 +46,9 @@ A command proposes reusable artifacts from session history.
 
 ## Tasks
 
-- [x] T0: spike whether the plugin can list recent sessions - result: it cannot.
-  The plugin session domain has no `list` (create, get, context, prompt, and
-  others only). Distill analyzes the current session or explicitly named ids.
+- [x] T0: spike whether the plugin can list recent sessions - result: OpenCode
+  2.5.1 exposes `ctx.session.list`; distill keeps analyzing the current session
+  or explicitly named ids.
 - [ ] T1: transcript gathering with a size cap - acceptance: a fake-context test
       collects the current session and named ids and truncates at the cap
       (covers: S2)

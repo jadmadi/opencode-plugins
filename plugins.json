@@ -3,15 +3,15 @@
   "meta": {
     "title": "Jad Madi's OpenCode plugins",
     "description": "Every OpenCode V2 plugin and skills pack, with what it is, what it solves, and where it lives.",
-    "generated": "2026-10-23",
+    "generated": "2026-12-16",
     "root": "/mnt/Jad/github/projects/jadmadi/oc-plugins",
     "owner": "jadmadi",
-    "count": 14,
+    "count": 15,
     "map": "opencode-plugins",
     "mapRepo": "https://github.com/jadmadi/opencode-plugins",
     "url": "https://jadmadi.net/projects/opencode-plugins/",
     "note": "Entries with \"published\": false are private repos. A public site should skip them, or link them only where the reader has access.",
-    "installNote": "installCommand is the Git distribution path. This machine already has these plugins installed by copy or symlink, so do not run both or the plugin loads twice.",
+    "installNote": "Public plugins load from the github: entries in ~/.config/opencode/opencode.json (git cache); opencode-sila and opencode-herdr-native-bridge load by symlink from the plugins directory; data-analytics skills live in ~/.config/opencode/skills. Do not add a second copy.",
     "versioning": "CalVer YYYY.MM.MICRO (year.month.release counter; micro starts at 0), for example 2026.9.0."
   },
   "plugins": [
@@ -34,10 +34,10 @@
       "published": true,
       "installed": true,
       "artifact": "model-switcher.ts",
-      "installedPath": "~/.config/opencode/plugins/model-switcher.ts",
-      "version": "2026.10.1",
-      "latestTag": "v2026.10.1",
-      "updated": "2026-10-24",
+      "installedPath": "~/.config/opencode/opencode.json (github:jadmadi/opencode-model-switcher)",
+      "version": "2026.12.0",
+      "latestTag": "v2026.12.0",
+      "updated": "2026-12-16",
       "license": "AGPL-3.0-only",
       "commands": [
         {
@@ -88,8 +88,8 @@
       "previousVersion": "0.5.2",
       "versionScheme": "calver",
       "changelog": "https://github.com/jadmadi/opencode-model-switcher/blob/main/CHANGELOG.md",
-      "builtUnder": "2.1.4",
-      "builtUnderTag": "builtUnder-2.1.4"
+      "builtUnder": "2.5.1",
+      "builtUnderTag": "builtUnder-2.5.1"
     },
     {
       "name": "context-limit",
@@ -111,10 +111,10 @@
       "published": true,
       "installed": true,
       "artifact": "context-limit.ts",
-      "installedPath": "~/.config/opencode/plugins/context-limit.ts",
-      "version": "2026.10.2",
-      "latestTag": "v2026.10.2",
-      "updated": "2026-10-24",
+      "installedPath": "~/.config/opencode/opencode.json (github:jadmadi/opencode-context-limit)",
+      "version": "2026.12.0",
+      "latestTag": "v2026.12.0",
+      "updated": "2026-12-16",
       "license": "AGPL-3.0-only",
       "commands": [
         {
@@ -133,8 +133,8 @@
       "previousVersion": "0.1.3",
       "versionScheme": "calver",
       "changelog": "https://github.com/jadmadi/opencode-context-limit/blob/main/CHANGELOG.md",
-      "builtUnder": "2.1.4",
-      "builtUnderTag": "builtUnder-2.1.4"
+      "builtUnder": "2.5.1",
+      "builtUnderTag": "builtUnder-2.5.1"
     },
     {
       "name": "max-mode",
@@ -156,10 +156,10 @@
       "published": true,
       "installed": true,
       "artifact": "max-mode.ts",
-      "installedPath": "~/.config/opencode/plugins/max-mode.ts",
-      "version": "2026.10.1",
-      "latestTag": "v2026.10.1",
-      "updated": "2026-10-24",
+      "installedPath": "~/.config/opencode/opencode.json (github:jadmadi/opencode-max-mode)",
+      "version": "2026.12.0",
+      "latestTag": "v2026.12.0",
+      "updated": "2026-12-16",
       "license": "AGPL-3.0-only",
       "commands": [
         {
@@ -170,14 +170,14 @@
       "tools": [
         "best_of_n"
       ],
-      "limits": "Cost multiplies with the candidate count. It calls ctx.generate.text, so set MAX_MODE_MODEL on providers that reject transient generation.",
+      "limits": "Cost multiplies with the candidate count. It calls ctx.experimental.generate.text, so set MAX_MODE_MODEL on providers that reject transient generation.",
       "install": "Copy max-mode.ts into ~/.config/opencode/plugins/ and restart the TUI.",
       "installCommand": "opencode plugin add github:jadmadi/opencode-max-mode",
       "previousVersion": "0.1.2",
       "versionScheme": "calver",
       "changelog": "https://github.com/jadmadi/opencode-max-mode/blob/main/CHANGELOG.md",
-      "builtUnder": "2.1.4",
-      "builtUnderTag": "builtUnder-2.1.4"
+      "builtUnder": "2.5.1",
+      "builtUnderTag": "builtUnder-2.5.1"
     },
     {
       "name": "memory",
@@ -199,10 +199,10 @@
       "published": true,
       "installed": true,
       "artifact": "memory.ts",
-      "installedPath": "~/.config/opencode/plugins/memory.ts",
-      "version": "2026.10.1",
-      "latestTag": "v2026.10.1",
-      "updated": "2026-10-24",
+      "installedPath": "~/.config/opencode/opencode.json (github:jadmadi/opencode-memory)",
+      "version": "2026.12.0",
+      "latestTag": "v2026.12.0",
+      "updated": "2026-12-16",
       "license": "AGPL-3.0-only",
       "commands": [
         {
@@ -223,14 +223,14 @@
         "memory_append",
         "memory_search"
       ],
-      "limits": "Files live under the OpenCode data dir per project. MEMORY_ROOT and MEMORY_BUDGET override location and size. A checkpoint is written on compaction.",
+      "limits": "Files live under the OpenCode data dir per project. MEMORY_ROOT and MEMORY_BUDGET override location and size. A checkpoint is written on compaction through ctx.experimental.generate.text, with a local fallback.",
       "install": "Copy memory.ts into ~/.config/opencode/plugins/ and restart the TUI.",
       "installCommand": "opencode plugin add github:jadmadi/opencode-memory",
       "previousVersion": "0.1.2",
       "versionScheme": "calver",
       "changelog": "https://github.com/jadmadi/opencode-memory/blob/main/CHANGELOG.md",
-      "builtUnder": "2.1.4",
-      "builtUnderTag": "builtUnder-2.1.4"
+      "builtUnder": "2.5.1",
+      "builtUnderTag": "builtUnder-2.5.1"
     },
     {
       "name": "sila",
@@ -254,9 +254,9 @@
       "installed": true,
       "artifact": "opencode-sila/",
       "installedPath": "~/.config/opencode/plugins/opencode-sila",
-      "version": "2026.10.1",
-      "latestTag": "v2026.10.1",
-      "updated": "2026-10-24",
+      "version": "2026.12.0",
+      "latestTag": "v2026.12.0",
+      "updated": "2026-12-16",
       "license": "AGPL-3.0-only",
       "commands": [
         {
@@ -285,14 +285,48 @@
         }
       ],
       "tools": [],
-      "limits": "Read-only except explicit actions. Release refuses another agent's claim, and one session binds to one goal per repo. Env: SILA_BIN, SILA_POLL_MS, SILA_MAX_GOALS, SILA_MAX_TASKS, SILA_EDITOR.",
+      "limits": "Read-only except explicit actions. Release refuses another agent's claim, and one session binds to one goal per repo. Env: SILA_BIN, SILA_POLL_MS, SILA_MAX_GOALS, SILA_MAX_TASKS, SILA_EDITOR. Package pins @opencode/plugin 2.5.1 and OpenTUI 0.8.1 peers.",
       "install": "Symlink the repo into ~/.config/opencode/plugins/opencode-sila (the repo's script/install does this).",
       "installCommand": "opencode plugin add github:jadmadi/opencode-sila",
       "previousVersion": "0.7.0",
       "versionScheme": "calver",
       "changelog": "https://github.com/jadmadi/opencode-sila/blob/main/CHANGELOG.md",
-      "builtUnder": "2.1.4",
-      "builtUnderTag": "builtUnder-2.1.4"
+      "builtUnder": "2.5.1",
+      "builtUnderTag": "builtUnder-2.5.1"
+    },
+    {
+      "name": "herdr-native-bridge",
+      "title": "Herdr Native Bridge",
+      "category": "Sessions and memory",
+      "summary": "Bridges opencode-native TUI panes to Herdr TUI 0.9.5 over HERDR_SOCKET_PATH with live working, idle, and blocked state.",
+      "problem": "opencode-native strips HERDR_* from its JS host and exits via SIGKILL, while Herdr 0.9.5 misses opencode-native process detection and drops herdr:opencode socket reports.",
+      "tags": [
+        "herdr",
+        "opencode-native",
+        "tui",
+        "session"
+      ],
+      "repo": "https://github.com/jadmadi/opencode-herdr-native-bridge",
+      "repoName": "opencode-herdr-native-bridge",
+      "directory": "opencode-herdr-native-bridge",
+      "visibility": "public",
+      "published": true,
+      "installed": true,
+      "artifact": "tui.ts",
+      "installedPath": "~/.config/opencode/plugins/opencode-herdr-native-bridge",
+      "version": "2026.12.0",
+      "latestTag": "v2026.12.0",
+      "updated": "2026-12-16",
+      "license": "MIT",
+      "commands": [],
+      "tools": [],
+      "limits": "Linux only (/proc/<ppid>/environ and tail --pid). Only needed for Herdr TUI 0.9.5; herdr-app reads OSC 7501 directly. Classic opencode is left to herdr-opencode. Set HERDR_AGENT to override the sidebar label. Configure in cli.json plugins; tui.jsonc is legacy.",
+      "install": "Symlink into ~/.config/opencode/plugins/opencode-herdr-native-bridge (or add the plugin directory to cli.json plugins) and restart opencode-native.",
+      "installCommand": "git clone https://github.com/jadmadi/opencode-herdr-native-bridge ~/.config/opencode/plugins/opencode-herdr-native-bridge",
+      "versionScheme": "calver",
+      "changelog": "https://github.com/jadmadi/opencode-herdr-native-bridge/blob/main/CHANGELOG.md",
+      "builtUnder": "2.5.1",
+      "builtUnderTag": "builtUnder-2.5.1"
     },
     {
       "name": "sila-prime",
@@ -314,10 +348,10 @@
       "published": true,
       "installed": true,
       "artifact": "sila-prime.ts",
-      "installedPath": "~/.config/opencode/plugins/sila-prime.ts",
-      "version": "2026.10.1",
-      "latestTag": "v2026.10.1",
-      "updated": "2026-10-24",
+      "installedPath": "~/.config/opencode/opencode.json (github:jadmadi/opencode-sila-prime)",
+      "version": "2026.12.0",
+      "latestTag": "v2026.12.0",
+      "updated": "2026-12-16",
       "license": "AGPL-3.0-only",
       "commands": [
         {
@@ -332,8 +366,8 @@
       "previousVersion": "0.1.2",
       "versionScheme": "calver",
       "changelog": "https://github.com/jadmadi/opencode-sila-prime/blob/main/CHANGELOG.md",
-      "builtUnder": "2.1.4",
-      "builtUnderTag": "builtUnder-2.1.4"
+      "builtUnder": "2.5.1",
+      "builtUnderTag": "builtUnder-2.5.1"
     },
     {
       "name": "task-tool",
@@ -355,10 +389,10 @@
       "published": true,
       "installed": true,
       "artifact": "task-tool.ts",
-      "installedPath": "~/.config/opencode/plugins/task-tool.ts",
-      "version": "2026.10.1",
-      "latestTag": "v2026.10.1",
-      "updated": "2026-10-24",
+      "installedPath": "~/.config/opencode/opencode.json (github:jadmadi/opencode-task-tool)",
+      "version": "2026.12.0",
+      "latestTag": "v2026.12.0",
+      "updated": "2026-12-16",
       "license": "AGPL-3.0-only",
       "commands": [],
       "tools": [
@@ -370,8 +404,8 @@
       "previousVersion": "0.1.2",
       "versionScheme": "calver",
       "changelog": "https://github.com/jadmadi/opencode-task-tool/blob/main/CHANGELOG.md",
-      "builtUnder": "2.1.4",
-      "builtUnderTag": "builtUnder-2.1.4"
+      "builtUnder": "2.5.1",
+      "builtUnderTag": "builtUnder-2.5.1"
     },
     {
       "name": "goal",
@@ -391,12 +425,12 @@
       "directory": "opencode-goal",
       "visibility": "public",
       "published": true,
-      "installed": true,
+      "installed": false,
       "artifact": "goal.ts",
-      "installedPath": "~/.config/opencode/plugins/goal.ts",
-      "version": "2026.10.1",
-      "latestTag": "v2026.10.1",
-      "updated": "2026-10-24",
+      "installedPath": null,
+      "version": "2026.12.0",
+      "latestTag": "v2026.12.0",
+      "updated": "2026-12-16",
       "license": "AGPL-3.0-only",
       "commands": [
         {
@@ -405,14 +439,14 @@
         }
       ],
       "tools": [],
-      "limits": "It calls ctx.generate.text, so set GOAL_MODEL on providers that reject transient generation. Continuations are capped by GOAL_MAX (default 5).",
+      "limits": "It calls ctx.experimental.generate.text, so set GOAL_MODEL on providers that reject transient generation. Continuations are capped by GOAL_MAX (default 5).",
       "install": "Copy goal.ts into ~/.config/opencode/plugins/ and restart the TUI.",
       "installCommand": "opencode plugin add github:jadmadi/opencode-goal",
       "previousVersion": "0.1.2",
       "versionScheme": "calver",
       "changelog": "https://github.com/jadmadi/opencode-goal/blob/main/CHANGELOG.md",
-      "builtUnder": "2.1.4",
-      "builtUnderTag": "builtUnder-2.1.4"
+      "builtUnder": "2.5.1",
+      "builtUnderTag": "builtUnder-2.5.1"
     },
     {
       "name": "workflows",
@@ -434,10 +468,10 @@
       "published": true,
       "installed": true,
       "artifact": "workflows.ts",
-      "installedPath": "~/.config/opencode/plugins/workflows.ts",
-      "version": "2026.10.1",
-      "latestTag": "v2026.10.1",
-      "updated": "2026-10-24",
+      "installedPath": "~/.config/opencode/opencode.json (github:jadmadi/opencode-workflows)",
+      "version": "2026.12.0",
+      "latestTag": "v2026.12.0",
+      "updated": "2026-12-16",
       "license": "AGPL-3.0-only",
       "commands": [
         {
@@ -452,8 +486,8 @@
       "previousVersion": "0.1.2",
       "versionScheme": "calver",
       "changelog": "https://github.com/jadmadi/opencode-workflows/blob/main/CHANGELOG.md",
-      "builtUnder": "2.1.4",
-      "builtUnderTag": "builtUnder-2.1.4"
+      "builtUnder": "2.5.1",
+      "builtUnderTag": "builtUnder-2.5.1"
     },
     {
       "name": "loop",
@@ -475,10 +509,10 @@
       "published": true,
       "installed": true,
       "artifact": "loop.ts",
-      "installedPath": "~/.config/opencode/plugins/loop.ts",
-      "version": "2026.10.1",
-      "latestTag": "v2026.10.1",
-      "updated": "2026-10-24",
+      "installedPath": "~/.config/opencode/opencode.json (github:jadmadi/opencode-loop)",
+      "version": "2026.12.0",
+      "latestTag": "v2026.12.0",
+      "updated": "2026-12-16",
       "license": "AGPL-3.0-only",
       "commands": [
         {
@@ -493,8 +527,8 @@
       "previousVersion": "0.1.2",
       "versionScheme": "calver",
       "changelog": "https://github.com/jadmadi/opencode-loop/blob/main/CHANGELOG.md",
-      "builtUnder": "2.1.4",
-      "builtUnderTag": "builtUnder-2.1.4"
+      "builtUnder": "2.5.1",
+      "builtUnderTag": "builtUnder-2.5.1"
     },
     {
       "name": "compose-next",
@@ -517,10 +551,10 @@
       "published": true,
       "installed": true,
       "artifact": "compose-next.ts",
-      "installedPath": "~/.config/opencode/plugins/compose-next.ts",
-      "version": "2026.10.1",
-      "latestTag": "v2026.10.1",
-      "updated": "2026-10-24",
+      "installedPath": "~/.config/opencode/opencode.json (github:jadmadi/opencode-compose-next)",
+      "version": "2026.12.0",
+      "latestTag": "v2026.12.0",
+      "updated": "2026-12-16",
       "license": "AGPL-3.0-only",
       "commands": [
         {
@@ -529,14 +563,14 @@
         }
       ],
       "tools": [],
-      "limits": "Needs the compose-next skill installed under ~/.config/opencode/skills/compose-next/SKILL.md.",
+      "limits": "Needs the compose-next skill installed under ~/.config/opencode/skills/compose-next/SKILL.md. The reviewer subagent denies edit and shell permissions.",
       "install": "Copy compose-next.ts into ~/.config/opencode/plugins/ and the skill into ~/.config/opencode/skills/.",
       "installCommand": "opencode plugin add github:jadmadi/opencode-compose-next",
       "previousVersion": "0.1.2",
       "versionScheme": "calver",
       "changelog": "https://github.com/jadmadi/opencode-compose-next/blob/main/CHANGELOG.md",
-      "builtUnder": "2.1.4",
-      "builtUnderTag": "builtUnder-2.1.4"
+      "builtUnder": "2.5.1",
+      "builtUnderTag": "builtUnder-2.5.1"
     },
     {
       "name": "skip-permissions",
@@ -557,10 +591,10 @@
       "published": true,
       "installed": true,
       "artifact": "skip-permissions.ts",
-      "installedPath": "~/.config/opencode/plugins/skip-permissions.ts",
-      "version": "2026.10.1",
-      "latestTag": "v2026.10.1",
-      "updated": "2026-10-24",
+      "installedPath": "~/.config/opencode/opencode.json (github:jadmadi/opencode-skip-permissions)",
+      "version": "2026.12.0",
+      "latestTag": "v2026.12.0",
+      "updated": "2026-12-16",
       "license": "AGPL-3.0-only",
       "commands": [
         {
@@ -575,8 +609,8 @@
       "previousVersion": "0.1.2",
       "versionScheme": "calver",
       "changelog": "https://github.com/jadmadi/opencode-skip-permissions/blob/main/CHANGELOG.md",
-      "builtUnder": "2.1.4",
-      "builtUnderTag": "builtUnder-2.1.4"
+      "builtUnder": "2.5.1",
+      "builtUnderTag": "builtUnder-2.5.1"
     },
     {
       "name": "distill",
@@ -598,10 +632,10 @@
       "published": true,
       "installed": true,
       "artifact": "distill.ts",
-      "installedPath": "~/.config/opencode/plugins/distill.ts",
-      "version": "2026.10.1",
-      "latestTag": "v2026.10.1",
-      "updated": "2026-10-24",
+      "installedPath": "~/.config/opencode/opencode.json (github:jadmadi/opencode-distill)",
+      "version": "2026.12.0",
+      "latestTag": "v2026.12.0",
+      "updated": "2026-12-16",
       "license": "AGPL-3.0-only",
       "commands": [
         {
@@ -610,14 +644,14 @@
         }
       ],
       "tools": [],
-      "limits": "Writes only on an explicit /distill apply and never overwrites an existing artifact. It calls ctx.generate.text, so set DISTILL_MODEL on providers that reject transient generation.",
+      "limits": "Writes only on an explicit /distill apply and never overwrites an existing artifact. It calls ctx.experimental.generate.text, so set DISTILL_MODEL on providers that reject transient generation.",
       "install": "Copy distill.ts into ~/.config/opencode/plugins/ and restart the TUI.",
       "installCommand": "opencode plugin add github:jadmadi/opencode-distill",
       "previousVersion": "0.1.2",
       "versionScheme": "calver",
       "changelog": "https://github.com/jadmadi/opencode-distill/blob/main/CHANGELOG.md",
-      "builtUnder": "2.1.4",
-      "builtUnderTag": "builtUnder-2.1.4"
+      "builtUnder": "2.5.1",
+      "builtUnderTag": "builtUnder-2.5.1"
     },
     {
       "name": "data-analytics",
@@ -636,23 +670,23 @@
       "directory": "opencode-data-analytics",
       "visibility": "private",
       "published": false,
-      "installed": false,
+      "installed": true,
       "artifact": "skills/",
-      "installedPath": null,
-      "version": "2026.10.1",
-      "latestTag": "v2026.10.1",
-      "updated": "2026-10-24",
+      "installedPath": "~/.config/opencode/skills/",
+      "version": "2026.12.0",
+      "latestTag": "v2026.12.0",
+      "updated": "2026-12-16",
       "license": "AGPL-3.0-only",
       "commands": [],
       "tools": [],
-      "limits": "A skills pack, not a plugin. It ships six skills: da-analyze-data-quality, da-design-kpis, da-metric-diagnostics, da-product-biz-analysis, da-validate-data, da-visualize-data.",
+      "limits": "A skills pack, not a plugin. It ships six skills: da-analyze-data-quality, da-design-kpis, da-metric-diagnostics, da-product-biz-analysis, da-validate-data, da-visualize-data. Load them by intent or @da-... mention; no slash commands.",
       "install": "Copy the skills/ directory into ~/.config/opencode/skills/ (or .opencode/skills/ for one project).",
       "installCommand": "git clone https://github.com/jadmadi/opencode-data-analytics && cp -r opencode-data-analytics/skills/* ~/.config/opencode/skills/",
       "previousVersion": "0.5.0",
       "versionScheme": "calver",
       "changelog": "https://github.com/jadmadi/opencode-data-analytics/blob/main/CHANGELOG.md",
-      "builtUnder": "2.1.4",
-      "builtUnderTag": "builtUnder-2.1.4"
+      "builtUnder": "2.5.1",
+      "builtUnderTag": "builtUnder-2.5.1"
     }
   ]
 }

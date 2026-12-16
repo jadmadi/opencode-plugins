@@ -175,7 +175,7 @@
         },
         "installed": {
           "type": "boolean",
-          "description": "Whether this plugin is currently installed on the local machine in ~/.config/opencode/plugins/."
+          "description": "Whether this plugin is currently active on the local machine through opencode.json plugins, a plugin symlink/copy, or an installed skills directory."
         },
         "artifact": {
           "type": "string",
@@ -186,7 +186,7 @@
             "string",
             "null"
           ],
-          "description": "Local filesystem path where the plugin is linked or copied in ~/.config/opencode/plugins/, or null if not installed."
+          "description": "Local path or config entry where the plugin is active (config, symlink, copy, or skills directory), or null if not installed."
         },
         "version": {
           "type": "string",
