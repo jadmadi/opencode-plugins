@@ -26,7 +26,7 @@ A tool runs several candidates and a judge picks one.
 - `/max <n>` sets the default candidate count for the session, `/max` shows it,
   and `/max off` clears it. The cap is 8.
 - The tool input is `{ prompt, candidates? }`. Candidates default to the session
-  setting, or 3. The tool runs `n` parallel `ctx.generate.text` calls, then one
+  setting, or 3. The tool runs `n` parallel `ctx.experimental.generate.text` calls, then one
   judge call, and returns the winning text as tool content.
 - Edit mode is phase two. It would run `n` child sessions with a subagent, take
   their diffs, and judge them. Applying a winner needs a merge step, so it stays

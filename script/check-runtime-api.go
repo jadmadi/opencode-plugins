@@ -14,10 +14,13 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"io/fs"
 	"net/http"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"regexp"
+	"sort"
 	"strings"
 	"time"
 )
@@ -43,11 +46,12 @@ type registry struct {
 }
 
 var (
-	semver       = regexp.MustCompile(`v?(\d+\.\d+\.\d+)`)
-	catalogProp  = regexp.MustCompile(`(?m)^\s*readonly catalog\s*:`)
-	modelProp    = regexp.MustCompile(`(?m)^\s*readonly model\s*:`)
-	providerProp = regexp.MustCompile(`(?m)^\s*readonly provider\s*:`)
-	defineExport = regexp.MustCompile(`(?m)^export declare function define\(`)
+	semver             = regexp.MustCompile(`v?(\d+\.\d+\.\d+)`)
+	catalogProp        = regexp.MustCompile(`(?m)^\s*readonly catalog\s*:`)
+	modelProp          = regexp.MustCompile(`(?m)^\s*readonly model\s*:`)
+	providerProp       = regexp.MustCompile(`(?m)^\s*readonly provider\s*:`)
+	defineExport       = regexp.MustCompile(`(?m)^export declare function define\(`)
+	deprecatedGenerate = regexp.MustCompile(`\bctx\.generate\b`)
 )
 
 func readBaseline() (*baseline, error) {
@@ -141,6 +145,52 @@ func detectAPI(client *http.Client, tarball string) (string, error) {
 	return "", fmt.Errorf("%s not found in the tarball", typesPath)
 }
 
+// deprecatedCalls scans sibling plugin TypeScript files for the deprecated
+// ctx.generate.text path. It skips generated, vendored, and scratch folders.
+func deprecatedCalls(root string) ([]string, error) {
+	entries, err := os.ReadDir(root)
+	if err != nil {
+		return nil, err
+	}
+	var findings []string
+	for _, entry := range entries {
+		if !entry.IsDir() || !strings.HasPrefix(entry.Name(), "opencode-") {
+			continue
+		}
+		dir := filepath.Join(root, entry.Name())
+		err := filepath.WalkDir(dir, func(path string, d fs.DirEntry, walkErr error) error {
+			if walkErr != nil {
+				return walkErr
+			}
+			if d.IsDir() {
+				switch d.Name() {
+				case ".git", "goals", "node_modules", "rm":
+					return filepath.SkipDir
+				}
+				return nil
+			}
+			if !strings.HasSuffix(path, ".ts") && !strings.HasSuffix(path, ".tsx") {
+				return nil
+			}
+			raw, err := os.ReadFile(path)
+			if err != nil {
+				return err
+			}
+			for index, line := range strings.Split(string(raw), "\n") {
+				if deprecatedGenerate.MatchString(line) {
+					findings = append(findings, fmt.Sprintf("%s:%d: ctx.generate is deprecated; use ctx.experimental.generate.text", path, index+1))
+				}
+			}
+			return nil
+		})
+		if err != nil {
+			return nil, err
+		}
+	}
+	sort.Strings(findings)
+	return findings, nil
+}
+
 func main() {
 	base, err := readBaseline()
 	if err != nil {
@@ -164,6 +214,11 @@ func main() {
 		fmt.Printf("runtime-baseline: UNKNOWN\n  could not read the published plugin types: %v\n", err)
 		os.Exit(3)
 	}
+	deprecated, err := deprecatedCalls("..")
+	if err != nil {
+		fmt.Printf("runtime-baseline: UNKNOWN\n  could not scan sibling plugins: %v\n", err)
+		os.Exit(3)
+	}
 
 	var reasons []string
 	if installed != base.Runtime {
@@ -174,6 +229,9 @@ func main() {
 	}
 	if api != base.API {
 		reasons = append(reasons, fmt.Sprintf("published types declare the %s API, baseline is %s", api, base.API))
+	}
+	for _, finding := range deprecated {
+		reasons = append(reasons, "deprecated call: "+finding)
 	}
 
 	if len(reasons) > 0 {

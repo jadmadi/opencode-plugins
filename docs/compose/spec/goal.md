@@ -26,7 +26,7 @@ A command sets a condition, and a judge decides when it is met.
   it.
 - A watcher follows the session event stream. When a turn ends, the plugin
   reads the recent conversation with `ctx.session.context` and asks a judge
-  model, through `ctx.generate.text`, whether the condition is met. The judge
+  model, through `ctx.experimental.generate.text`, whether the condition is met. The judge
   answers met or not met, with one sentence of reason.
 - When the condition is not met and the continuation count is under a cap, the
   plugin resumes work with `ctx.session.prompt` and a short nudge that names the
